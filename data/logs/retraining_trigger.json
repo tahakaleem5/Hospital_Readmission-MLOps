@@ -1,0 +1,11 @@
+{
+    "evaluation_timestamp": "2026-10-15T08:16:12.326863",
+    "retraining_required": true,
+    "overall_status": "CRITICAL",
+    "critical_triggers": [
+        "Categorical feature 'admission_type_desc' exhibits critical PSI shift (0.262 >= 0.25)",
+        "Multiple numeric features (5) exhibit distribution drift: ['length_of_stay', 'num_medications', 'num_lab_procedures', 'prior_inpatient', 'diagnosis_count']"
+    ],
+    "warnings": [],
+    "recommended_action": "Trigger automated CI/CD retraining pipeline with newly curated dataset"
+}

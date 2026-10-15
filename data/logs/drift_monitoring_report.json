@@ -1,0 +1,70 @@
+{
+    "audit_timestamp": "2026-10-15T08:16:12.326867",
+    "baseline_sample_size": 69538,
+    "current_sample_size": 29802,
+    "numeric_features_drift": {
+        "length_of_stay": {
+            "ks_statistic": 0.0439,
+            "p_value": 2.07e-35,
+            "drift_detected": true,
+            "status": "DRIFT"
+        },
+        "num_medications": {
+            "ks_statistic": 0.0715,
+            "p_value": 4.26e-93,
+            "drift_detected": true,
+            "status": "DRIFT"
+        },
+        "num_lab_procedures": {
+            "ks_statistic": 0.0459,
+            "p_value": 1.04e-38,
+            "drift_detected": true,
+            "status": "DRIFT"
+        },
+        "prior_inpatient": {
+            "ks_statistic": 0.0218,
+            "p_value": 4.48e-09,
+            "drift_detected": true,
+            "status": "DRIFT"
+        },
+        "diagnosis_count": {
+            "ks_statistic": 0.234,
+            "p_value": 0.0,
+            "drift_detected": true,
+            "status": "DRIFT"
+        }
+    },
+    "categorical_features_psi": {
+        "age": {
+            "psi_score": 0.0211,
+            "status": "STABLE",
+            "exceeds_threshold": false
+        },
+        "admission_type_desc": {
+            "psi_score": 0.2615,
+            "status": "CRITICAL_DRIFT",
+            "exceeds_threshold": true
+        },
+        "diag_1_category": {
+            "psi_score": 0.009,
+            "status": "STABLE",
+            "exceeds_threshold": false
+        },
+        "discharge_disposition_desc": {
+            "psi_score": 0.0928,
+            "status": "STABLE",
+            "exceeds_threshold": false
+        }
+    },
+    "retraining_decision": {
+        "evaluation_timestamp": "2026-10-15T08:16:12.326863",
+        "retraining_required": true,
+        "overall_status": "CRITICAL",
+        "critical_triggers": [
+            "Categorical feature 'admission_type_desc' exhibits critical PSI shift (0.262 >= 0.25)",
+            "Multiple numeric features (5) exhibit distribution drift: ['length_of_stay', 'num_medications', 'num_lab_procedures', 'prior_inpatient', 'diagnosis_count']"
+        ],
+        "warnings": [],
+        "recommended_action": "Trigger automated CI/CD retraining pipeline with newly curated dataset"
+    }
+}

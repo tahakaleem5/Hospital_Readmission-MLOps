@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  # 1. PostgreSQL Database Service
+  postgres:
+    image: postgres:15-alpine
+    container_name: healthcare_postgres
+    environment:
+      POSTGRES_DB: healthcare_db
+      POSTGRES_USER: healthcare_admin
+      POSTGRES_PASSWORD: SecurePassword2026!
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U healthcare_admin -d healthcare_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 2. MLflow Tracking Server
+  mlflow:
+    image: python:3.9-slim
+    container_name: healthcare_mlflow
+    working_dir: /mlflow
+    command: >
+      bash -c "pip install mlflow sqlalchemy psycopg2-binary &&
+               mlflow server --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./artifacts --host 0.0.0.0 --port 5000"
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+
+  # 3. FastAPI Production Inference Service
+  fastapi-api:
+    build: .
+    container_name: healthcare_fastapi
+    command: uvicorn src.api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://healthcare_admin:SecurePassword2026!@postgres:5432/healthcare_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # 4. Streamlit Clinical Dashboard
+  streamlit-dashboard:
+    build: .
+    container_name: healthcare_streamlit
+    command: streamlit run streamlit_app/app.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - DATABASE_URL=postgresql://healthcare_admin:SecurePassword2026!@postgres:5432/healthcare_db
+    depends_on:
+      - fastapi-api
+
+volumes:
+  postgres_data:
+  mlflow_data:

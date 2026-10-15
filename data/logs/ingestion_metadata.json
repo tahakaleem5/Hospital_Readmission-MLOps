@@ -1,0 +1,26 @@
+[
+    {
+        "extraction_timestamp": "2026-10-15T05:45:56.789772",
+        "source": "UCI Machine Learning Repository (Diabetes 130-US hospitals)",
+        "dataset_name": "diabetic_data.csv",
+        "file_path": "/Users/taha/mlops/data/raw/diabetic_data.csv",
+        "sha256_checksum": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+        "status": "SUCCESS",
+        "row_count": 101766,
+        "column_count": 50,
+        "duration_seconds": 0.564422,
+        "staging_path": "/Users/taha/mlops/data/staging/raw_encounters.csv"
+    },
+    {
+        "extraction_timestamp": "2026-10-15T08:15:58.266590",
+        "source": "UCI Machine Learning Repository (Diabetes 130-US hospitals)",
+        "dataset_name": "diabetic_data.csv",
+        "file_path": "/Users/taha/mlops/data/raw/diabetic_data.csv",
+        "sha256_checksum": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+        "status": "SUCCESS",
+        "row_count": 101766,
+        "column_count": 50,
+        "duration_seconds": 0.559801,
+        "staging_path": "/Users/taha/mlops/data/staging/raw_encounters.csv"
+    }
+]

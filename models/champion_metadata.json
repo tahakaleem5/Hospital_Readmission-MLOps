@@ -1,0 +1,146 @@
+{
+    "champion_model": "XGBoost (HistGradientBoosting)",
+    "selected_at": "2026-10-15T08:16:12.010764",
+    "test_roc_auc": 0.6784,
+    "test_metrics": {
+        "accuracy": 0.6434,
+        "recall": 0.6046,
+        "precision": 0.181,
+        "f1_score": 0.2786,
+        "roc_auc": 0.6784,
+        "pr_auc": 0.2385,
+        "brier_score": 0.2226,
+        "true_positives": 1026,
+        "false_positives": 4642,
+        "true_negatives": 8562,
+        "false_negatives": 671
+    },
+    "all_model_comparison": {
+        "Logistic Regression": {
+            "validation_metrics": {
+                "accuracy": 0.6753,
+                "recall": 0.5457,
+                "precision": 0.1855,
+                "f1_score": 0.2768,
+                "roc_auc": 0.6633,
+                "pr_auc": 0.2131,
+                "brier_score": 0.2267,
+                "true_positives": 926,
+                "false_positives": 4067,
+                "true_negatives": 9137,
+                "false_negatives": 771
+            },
+            "test_metrics": {
+                "accuracy": 0.678,
+                "recall": 0.5539,
+                "precision": 0.1887,
+                "f1_score": 0.2815,
+                "roc_auc": 0.6742,
+                "pr_auc": 0.2301,
+                "brier_score": 0.2264,
+                "true_positives": 940,
+                "false_positives": 4041,
+                "true_negatives": 9163,
+                "false_negatives": 757
+            },
+            "training_duration_s": 0.37
+        },
+        "Random Forest": {
+            "validation_metrics": {
+                "accuracy": 0.7379,
+                "recall": 0.4473,
+                "precision": 0.2037,
+                "f1_score": 0.2799,
+                "roc_auc": 0.6706,
+                "pr_auc": 0.2176,
+                "brier_score": 0.2007,
+                "true_positives": 759,
+                "false_positives": 2967,
+                "true_negatives": 10237,
+                "false_negatives": 938
+            },
+            "test_metrics": {
+                "accuracy": 0.7356,
+                "recall": 0.4744,
+                "precision": 0.2089,
+                "f1_score": 0.2901,
+                "roc_auc": 0.6778,
+                "pr_auc": 0.2344,
+                "brier_score": 0.2008,
+                "true_positives": 805,
+                "false_positives": 3048,
+                "true_negatives": 10156,
+                "false_negatives": 892
+            },
+            "training_duration_s": 0.66
+        },
+        "XGBoost (HistGradientBoosting)": {
+            "validation_metrics": {
+                "accuracy": 0.6424,
+                "recall": 0.5963,
+                "precision": 0.1789,
+                "f1_score": 0.2753,
+                "roc_auc": 0.6726,
+                "pr_auc": 0.2248,
+                "brier_score": 0.2226,
+                "true_positives": 1012,
+                "false_positives": 4644,
+                "true_negatives": 8560,
+                "false_negatives": 685
+            },
+            "test_metrics": {
+                "accuracy": 0.6434,
+                "recall": 0.6046,
+                "precision": 0.181,
+                "f1_score": 0.2786,
+                "roc_auc": 0.6784,
+                "pr_auc": 0.2385,
+                "brier_score": 0.2226,
+                "true_positives": 1026,
+                "false_positives": 4642,
+                "true_negatives": 8562,
+                "false_negatives": 671
+            },
+            "training_duration_s": 1.3
+        }
+    },
+    "top_predictive_features": [],
+    "features_used": {
+        "numeric": [
+            "length_of_stay",
+            "num_lab_procedures",
+            "num_procedures",
+            "num_medications",
+            "prior_inpatient",
+            "prior_emergency",
+            "prior_outpatient",
+            "total_prior_admissions",
+            "diagnosis_count",
+            "active_diabetes_meds_count",
+            "insulin_treatment_code"
+        ],
+        "categorical": [
+            "race",
+            "gender",
+            "age",
+            "admission_type_desc",
+            "discharge_disposition_desc",
+            "diag_1_category",
+            "diag_2_category",
+            "diag_3_category",
+            "max_glu_serum",
+            "A1Cresult"
+        ],
+        "binary": [
+            "a1c_tested",
+            "a1c_abnormal_high",
+            "glucose_tested",
+            "glucose_abnormal_high",
+            "medication_change_flag",
+            "diabetes_med_flag",
+            "high_los_flag",
+            "frequent_inpatient_flag"
+        ],
+        "total_engineered": 104
+    }
+}

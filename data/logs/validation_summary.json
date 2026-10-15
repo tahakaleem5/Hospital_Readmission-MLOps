@@ -1,0 +1,21 @@
+{
+    "validation_timestamp": "2026-10-15T08:16:13.526386",
+    "initial_record_count": 3,
+    "valid_record_count": 1,
+    "total_rejected_count": 2,
+    "pass_rate_percentage": 33.33,
+    "rejection_breakdown": {
+        "missing_identifier": 0,
+        "deceased_or_hospice": 2,
+        "invalid_gender": 0,
+        "invalid_los": 0,
+        "duplicate_encounters": 0
+    },
+    "validation_rules_applied": [
+        "Mandatory encounter_id and patient_nbr check",
+        "Exclusion of deceased and hospice discharge dispositions",
+        "Exclusion of Unknown/Invalid gender",
+        "Range check on time_in_hospital (1-14 days)",
+        "Deduplication on encounter_id"
+    ]
+}
