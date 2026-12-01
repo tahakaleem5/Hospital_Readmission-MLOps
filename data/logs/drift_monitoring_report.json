@@ -1,5 +1,5 @@
 {
-    "audit_timestamp": "2026-10-15T08:16:12.326867",
+    "audit_timestamp": "2026-12-01T02:06:33.219675",
     "baseline_sample_size": 69538,
     "current_sample_size": 29802,
     "numeric_features_drift": {
@@ -57,7 +57,7 @@
         }
     },
     "retraining_decision": {
-        "evaluation_timestamp": "2026-10-15T08:16:12.326863",
+        "evaluation_timestamp": "2026-12-01T02:06:33.219668",
         "retraining_required": true,
         "overall_status": "CRITICAL",
         "critical_triggers": [

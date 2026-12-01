@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Readmission Analytics & MLOps Platform — 12-Page Executive Report</title>
+  <style>
+    @page {
+      size: 297mm 167.0625mm;
+      margin: 0;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 297mm;
+      height: 167.0625mm;
+      background: #0b1120;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .slide {
+      width: 297mm;
+      height: 167.0625mm;
+      max-height: 167.0625mm;
+      page-break-after: always;
+      break-after: page;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 10mm 14mm 8mm 14mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3.5px solid #0284c7;
+    }
+    .slide-header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .slide-header .tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(2, 132, 199, 0.2);
+      padding: 3px 10px;
+      border-radius: 9999px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .slide-content {
+      padding: 8mm 14mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5mm;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+    .slide-footer {
+      background: #f1f5f9;
+      padding: 3mm 14mm;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5mm;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4mm;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 4mm 5mm;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .card.highlight {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+    .card.success {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+    .card.warning {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+    .kpi-title {
+      font-size: 9px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5mm;
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.1;
+      margin-bottom: 1mm;
+    }
+    .kpi-sub {
+      font-size: 9.5px;
+      color: #64748b;
+    }
+    h2 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2mm;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    p, li {
+      font-size: 10.5px;
+      color: #334155;
+      line-height: 1.45;
+    }
+    ul, ol {
+      padding-left: 5mm;
+    }
+    strong {
+      color: #0f172a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5px;
+      background: #ffffff;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 2.2mm 3mm;
+      border: 1px solid #cbd5e1;
+      text-transform: uppercase;
+      font-size: 8.5px;
+      letter-spacing: 0.03em;
+    }
+    td {
+      padding: 2.2mm 3mm;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+    }
+    tr.highlight-row td {
+      background: #eff6ff;
+      font-weight: 600;
+      color: #0369a1;
+    }
+    pre, .code-box {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 3mm 4mm;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8.5px;
+      line-height: 1.35;
+      border: 1px solid #334155;
+    }
+    .code-box .acc { color: #38bdf8; font-weight: bold; }
+    .code-box .succ { color: #4ade80; }
+    .code-box .warn { color: #fbbf24; }
+    .alert-box {
+      border-left: 3.5px solid #0284c7;
+      background: #f0f9ff;
+      padding: 2.5mm 3.5mm;
+      border-radius: 0 4px 4px 0;
+      font-size: 9.5px;
+      color: #0369a1;
+      line-height: 1.4;
+    }
+    .alert-box.success {
+      border-left-color: #16a34a;
+      background: #f0fdf4;
+      color: #166534;
+    }
+    .alert-box.warning {
+      border-left-color: #d97706;
+      background: #fffbeb;
+      color: #92400e;
+    }
+    .badge-champion {
+      background: #fef08a;
+      color: #854d0e;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h1>🏥 Hospital Readmission Analytics & Real-Time Prediction</h1>
+      <span class="tag">Page 01 / 12 • Executive Brief</span>
+    </div>
+    <div class="slide-content">
+      <div class="grid-4">
+        <div class="card highlight">
+          <div class="kpi-title">Raw Clinical Encounters</div>
+          <div class="kpi-val">101,766</div>
+          <div class="kpi-sub">130 US Hospitals (1999–2008)</div>
+        </div>
+        <div class="card success">
+          <div class="kpi-title">Clean Analytical Cohort</div>
+          <div class="kpi-val">99,340</div>
+          <div class="kpi-sub">97.62% Quality Pass Rate</div>
+        </div>
+        <div class="card highlight">
+          <div class="kpi-title">Champion Model Recall</div>
+          <div class="kpi-val">60.46%</div>
+          <div class="kpi-sub">Catches >6 in 10 high-risk cases</div>
+        </div>
+        <div class="card">
+          <div class="kpi-title">API Serving Latency</div>
+          <div class="kpi-val">&lt; 15 ms</div>
+          <div class="kpi-sub">Real-time bedside risk scoring</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Executive Challenge & Solution Summary</h2>
+          <p>
+            In the United States, unplanned 30-day hospital readmissions cost healthcare systems over <strong>$26 Billion annually</strong>. Under CMS Medicare penalties (HRRP), hospitals face up to a <strong>3% reduction</strong> in total reimbursement for excess readmissions.
+          </p>
+          <p style="margin-top: 2mm;">
+            This project delivers an end-to-end, production-ready healthcare intelligence system combining automated data engineering, 5 clinical governance rules, salted SHA-256 patient de-identification, high-sensitivity XGBoost risk modeling, real-time FastAPI inference, and continuous drift monitoring.
+          </p>
+          <div class="alert-box success" style="margin-top: 2.5mm;">
+            <strong>Clinical Impact:</strong> Empowers discharge planners to flag high-risk diabetic patients before discharge, triggering targeted 48-hour follow-up nursing calls and pharmacist medication reconciliation.
+          </div>
+        </div>
+        <div class="card">
+          <h2>Platform Architecture Overview</h2>
+          <div class="code-box">
+┌────────────────────────────────────────────────────────┐
+│ 1. DATA ACQUISITION & CLINICAL GOVERNANCE              │
+│    • 101,766 Encounters -> SHA-256 Checksum Audit Log  │
+│    • 5 Quality rules, 2,423 expired/hospice excluded   │
+├────────────────────────────────────────────────────────┤
+│ 2. WAREHOUSE & ANALYTICAL DATA MART                    │
+│    • Salted SHA-256 HIPAA surrogate keys (PAT_...)     │
+│    • 3NF relational schema (Postgres & SQLite)         │
+│    • hospital_readmission_mart (99,340 indexed rows)   │
+├────────────────────────────────────────────────────────┤
+│ 3. MLOps BENCHMARK, SERVING & DRIFT SURVEILLANCE       │
+│    • Stratified 70/15/15 split, MLflow tracking server │
+│    • XGBoost Champion (ROC-AUC: 0.6784, Recall: 60.46%)│
+│    • FastAPI REST inference microservice (Port 8000)   │
+│    • Continuous KS-test & PSI drift retraining engine  │
+│    • Apache Airflow DAG daily orchestration (02:00 UTC)│
+└────────────────────────────────────────────────────────┘</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Course: Data Engineering & MLOps • Hospital Readmission Prediction</span>
+      <span>Slide 1 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h1>Clinical Problem Definition & Healthcare Economics</h1>
+      <span class="tag">Page 02 / 12 • Problem Context</span>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <h2>The $26 Billion Readmission Crisis</h2>
+          <ul>
+            <li><strong>Post-Discharge Vulnerability:</strong> The first 30 days post-discharge represent the highest vulnerability window for diabetic patients due to glycemic instability, regimen adjustments, and polypharmacy errors.</li>
+            <li><strong>CMS HRRP Mandate:</strong> Section 3025 of the Affordable Care Act financially penalizes hospitals with excess readmission ratios across chronic cohorts.</li>
+            <li><strong>Economic Asymmetry:</strong> An unplanned readmission costs hospitals an average of <strong>$15,200</strong> in uncompensated care, whereas proactive intervention costs less than <strong>$120</strong>.</li>
+          </ul>
+          <h2 style="margin-top: 3mm;">Paradigm Shift: Reactive to Proactive</h2>
+          <table>
+            <thead>
+              <tr><th>Conventional Hospital Practice</th><th>Platform MLOps Solution</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Discharge without quantified risk assessment</td><td><strong>Real-time probability score &lt;15ms</strong></td></tr>
+              <tr><td>Unfocused, randomized post-discharge calls</td><td><strong>Triage: High-risk routed to nurse case managers</strong></td></tr>
+              <tr><td>Delayed realization of readmission surges</td><td><strong>Continuous drift tracking (KS & PSI)</strong></td></tr>
+              <tr><td>Annual CMS reimbursement penalties</td><td><strong>Pre-discharge intervention prevents penalties</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>Core Clinical Questions Solved</h2>
+          <div class="card highlight" style="margin-bottom: 2mm;">
+            <strong>1. Population Risk Stratification:</strong>
+            <p>Which patient demographics and chronic conditions drive the highest readmission volume? (Solved via Data Mart & BI views)</p>
+          </div>
+          <div class="card highlight" style="margin-bottom: 2mm;">
+            <strong>2. Bedside Predictive Scoring:</strong>
+            <p>Can hospital staff predict readmission risk at the exact hour of discharge using standard EHR features? (Solved via FastAPI /predict)</p>
+          </div>
+          <div class="card highlight" style="margin-bottom: 2mm;">
+            <strong>3. Clinical Soundness & Governance:</strong>
+            <p>How do we ensure deceased patients or impossible outcomes do not corrupt clinical models? (Solved via Rule QR-2)</p>
+          </div>
+          <div class="card highlight">
+            <strong>4. Population Drift Detection:</strong>
+            <p>How do we autonomously alert hospital operations when demographic admission patterns shift? (Solved via KS & PSI monitoring)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Domain: Inpatient Healthcare Quality & Regulatory Economics</span>
+      <span>Slide 2 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h1>End-to-End System Architecture & Data Flow</h1>
+      <span class="tag">Page 03 / 12 • Enterprise Architecture</span>
+    </div>
+    <div class="slide-content">
+      <div class="code-box">
+<span class="acc">[ LAYER 1: DATA ACQUISITION & INGESTION ]</span>
+  └── UCI Diabetes 130-US Hospitals (101,766 Encounters, 50 Raw EHR Features)
+  └── Automated Ingestion Script -> Immutable Raw Landing -> SHA-256 Checksum Audit Log
+                           │
+<span class="acc">[ LAYER 2: VALIDATION & CLINICAL GOVERNANCE ]</span>
+  └── 5 Clinical Quality Rules Enforced (Zero Missing IDs, Gender Validation, LOS Bounds)
+  └── <span class="warn">Domain Exclusion: 2,423 Deceased / Hospice Records Diverted to Rejection Logs</span>
+                           │
+<span class="acc">[ LAYER 3: HEALTHCARE ETL & TRANSFORMATIONS ]</span>
+  └── <span class="succ">Cryptographic Salted SHA-256 Surrogate Patient Keys (100% HIPAA Safe: PAT_...)</span>
+  └── ICD-9 Code Standard Mapping (9 Clinical Disease Categories: Circulatory, Respiratory, etc.)
+  └── Polypharmacy, Utilization & Regimen Modification Feature Engineering
+                           │
+<span class="acc">[ LAYER 4: RELATIONAL STORAGE & ANALYTICAL MART ]</span>
+  └── PostgreSQL / SQLite Warehouse Schema (patient_summary, admissions, diagnoses, readmission)
+  └── Indexed Analytical Mart: <span class="acc">hospital_readmission_mart (99,340 Rows, Parquet + SQL)</span>
+                           │
+         ┌─────────────────┴─────────────────┐
+         ▼                                   ▼
+<span class="acc">[ LAYER 5: BI & CONSUMPTION ]</span>       <span class="acc">[ LAYER 6: MLOPS & CONTINUOUS SERVING ]</span>
+  └── Streamlit Clinical BI App       └── Stratified 70/15/15 Split + MLflow Tracking
+      • 5 Operational BI Views        └── Champion Model: <span class="succ">XGBoost (Recall: 60.46%)</span>
+      • Cohort Surveillance           └── FastAPI Real-Time Inference (Port 8000)
+      • Bedside Risk Tool             └── KS-Test & PSI Drift Retraining Engine</div>
+      <div class="grid-3" style="margin-top: 1mm;">
+        <div class="card">
+          <div class="kpi-title">Decoupled Modularity</div>
+          <p>Ingestion, validation, ETL, DB loader, ML pipeline, API, and monitoring run as standalone independent modules.</p>
+        </div>
+        <div class="card">
+          <div class="kpi-title">Dual Database Engine</div>
+          <p>Production-grade PostgreSQL schema with automatic, zero-dependency SQLite fallback for local testing.</p>
+        </div>
+        <div class="card">
+          <div class="kpi-title">Deterministic Lineage</div>
+          <p>Cryptographic hashes and timestamped JSON metadata track every transformation from raw to deployment.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Architecture: Decoupled Multi-Tier Healthcare Pipeline</span>
+      <span>Slide 3 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h1>Data Ingestion Lineage & 5 Clinical Quality Rules</h1>
+      <span class="tag">Page 04 / 12 • Data Engineering & Quality</span>
+    </div>
+    <div class="slide-content">
+      <div class="grid-4">
+        <div class="card">
+          <div class="kpi-title">Raw Ingestion Total</div>
+          <div class="kpi-val">101,766</div>
+          <div class="kpi-sub">50 Raw Attributes Ingested</div>
+        </div>
+        <div class="card success">
+          <div class="kpi-title">Passed Records</div>
+          <div class="kpi-val">99,340</div>
+          <div class="kpi-sub">Staged for Clinical ETL</div>
+        </div>
+        <div class="card warning">
+          <div class="kpi-title">Excluded Records</div>
+          <div class="kpi-val">2,426</div>
+          <div class="kpi-sub">Logged to rejection audit</div>
+        </div>
+        <div class="card highlight">
+          <div class="kpi-title">Quality Pass Rate</div>
+          <div class="kpi-val">97.62%</div>
+          <div class="kpi-sub">Zero Relational Duplication</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Enforced Clinical Quality Rules (src/validation.py)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 50px;">Rule ID</th>
+              <th>Rule Name & Scope</th>
+              <th>Verification Logic</th>
+              <th>Rejected</th>
+              <th>Clinical & Statistical Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>QR-1</strong></td>
+              <td>Mandatory Identifiers</td>
+              <td><code>encounter_id != null && patient_nbr != null</code></td>
+              <td>0</td>
+              <td>Guarantees referential integrity across relational admissions and diagnoses.</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>QR-2</strong></td>
+              <td><strong>Exclusion of Deceased & Hospice</strong></td>
+              <td><code>discharge_disposition_id NOT IN (11, 13, 14, 19, 20, 21)</code></td>
+              <td><strong>2,423</strong></td>
+              <td><strong>Clinical Impossibility:</strong> Expired and hospice patients cannot be readmitted. Keeping them mislabels them as successful non-readmissions, severely biasing algorithms.</td>
+            </tr>
+            <tr>
+              <td><strong>QR-3</strong></td>
+              <td>Demographic Consistency</td>
+              <td><code>gender IN ('Male', 'Female')</code></td>
+              <td>3</td>
+              <td>Excludes 3 unresolvable <code>Unknown/Invalid</code> records from clinical training.</td>
+            </tr>
+            <tr>
+              <td><strong>QR-4</strong></td>
+              <td>Length of Stay Bounds</td>
+              <td><code>1 &le; time_in_hospital &le; 14</code></td>
+              <td>0</td>
+              <td>Ensures encounters strictly conform to acute inpatient care standards.</td>
+            </tr>
+            <tr>
+              <td><strong>QR-5</strong></td>
+              <td>Encounter Uniqueness</td>
+              <td><code>deduplicate(encounter_id)</code></td>
+              <td>0</td>
+              <td>Prevents artificial weight inflation from duplicate administrative records.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert-box">
+        <strong>Cryptographic Audit Log:</strong> Every ingestion run writes file size, record count, execution duration, and SHA-256 hash to <code>data/logs/ingestion_metadata.json</code> and rejected cases to <code>data/logs/rejected_records.log</code>.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Module: src/ingestion.py & src/validation.py</span>
+      <span>Slide 4 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h1>HIPAA De-Identification & Healthcare Feature Engineering</h1>
+      <span class="tag">Page 05 / 12 • Privacy & Features</span>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <h2>HIPAA Safe Harbor Surrogate Key Generation</h2>
+          <p>
+            Under HIPAA Privacy Rules (45 CFR § 164.514), direct patient identifiers must be eliminated. Our pipeline applies a cryptographic, salted one-way hashing algorithm:
+          </p>
+          <div class="code-box" style="margin: 2mm 0;">
+# Salted SHA-256 Surrogate Key Formula
+Surrogate_Key = "PAT_" + SHA256(Salt + patient_nbr)[:12]
+# Example: patient_nbr 8222157 -> "PAT_B7A91F2C4E3D"</div>
+          <ul>
+            <li><strong>Zero Exposure:</strong> Raw patient numbers are never stored in downstream warehouse tables or analytics views.</li>
+            <li><strong>Deterministic Linkage:</strong> Enables tracking multi-visit repeat encounters across longitudinal hospitalizations without decryptable PII.</li>
+          </ul>
+          <h2 style="margin-top: 3mm;">Clinical Feature Engineering Highlights</h2>
+          <ul>
+            <li><strong>Prior Healthcare Utilization:</strong> <code>total_prior_admissions = prior_inpatient + prior_emergency + prior_outpatient</code></li>
+            <li><strong>Polypharmacy Burden:</strong> <code>num_medications</code> (mean 16.0 meds)</li>
+            <li><strong>Glycemic Severity Flags:</strong> <code>a1c_tested</code>, <code>a1c_abnormal_high</code> (&gt;8%)</li>
+            <li><strong>Regimen Instability:</strong> <code>medication_change_flag</code> (1 if dosage changed)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Standardized ICD-9 Diagnostic Mapping</h2>
+          <p>Categorizes thousands of raw ICD-9 codes into 9 clinical categories:</p>
+          <div class="code-box">
+<span class="acc">1. Circulatory (390–459, 785)</span>   ████████████████████ 29,680 (29.9%)
+2. Other / Symptoms (780–799)   ████████████ 17,793 (17.9%)
+3. Respiratory (460–519, 786)   █████████ 13,934 (14.0%)
+4. Digestive (520–579, 787)     ██████ 9,333 (9.4%)
+5. Diabetes (250.xx)            █████ 8,661 (8.7%)
+6. Injury / Poisoning (800–999) ████ 6,851 (6.9%)
+7. Genitourinary (580–629, 788) ███ 5,002 (5.0%)
+8. Musculoskeletal (710–739)    ███ 4,935 (5.0%)
+9. Neoplasms (140–239)          ██ 3,131 (3.2%)</div>
+          <div class="alert-box success" style="margin-top: 2.5mm;">
+            <strong>Clinical Finding:</strong> Circulatory conditions account for nearly 30% of admissions and represent the largest single driver of post-discharge complications.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Module: src/etl.py • HIPAA Compliance & ICD-9 Normalization</span>
+      <span>Slide 5 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h1>Relational Data Warehouse & Analytical Data Mart</h1>
+      <span class="tag">Page 06 / 12 • Database Architecture</span>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Normalized Relational Schema (sql/schema.sql)</h2>
+          <p>Constructed in 3NF to eliminate redundancy, optimize storage, and support flexible analytical joins across PostgreSQL and SQLite:</p>
+          <div class="code-box" style="margin-top: 2mm;">
+┌─────────────────────────────────┐
+│        patient_summary          │
+├─────────────────────────────────┤
+│ PK patient_surrogate_key        │
+│    race, gender, age            │
+│    total_encounters             │
+│    cumulative_prior_inpatient   │
+└────────────────┬────────────────┘
+                 │ 1
+                 │ *
+┌────────────────┴────────────────┐
+│           admissions            │
+├─────────────────────────────────┤
+│ PK encounter_id                 │
+│ FK patient_surrogate_key        │
+│    admission_type_desc          │
+│    discharge_disposition_desc   │
+│    time_in_hospital             │
+│    num_medications              │
+└────────┬────────────────┬───────┘
+       1 │              1 │
+       * │              * │
+┌────────┴───────┐ ┌──────┴───────┐
+│   diagnoses    │ │ readmission  │
+├────────────────┤ ├──────────────┤
+│ PK encounter_id│ │PK encounter_id
+│ diag_1_category│ │ readmit_30d  │
+│ diag_2_category│ │ readmit_any  │
+│ diag_3_category│ │ days_bucket  │
+└────────────────┘ └──────────────┘</div>
+        </div>
+        <div class="card">
+          <h2>Analytical Mart: hospital_readmission_mart</h2>
+          <ul>
+            <li><strong>Denormalized Design:</strong> Pre-joins patient demographics, hospitalization metrics, ICD-9 groupings, and 30-day readmission flags into a single analytical table (99,340 clean rows).</li>
+            <li><strong>Optimized Storage Formats:</strong>
+              <ul>
+                <li><strong>PostgreSQL / SQLite Table:</strong> Fast ACID-compliant relational access.</li>
+                <li><strong>Parquet File (data/mart/):</strong> High-compression columnar format for high-speed ML pipeline consumption.</li>
+              </ul>
+            </li>
+            <li><strong>Index Strategy:</strong>
+              <ul>
+                <li>B-Tree index on <code>patient_surrogate_key</code> for longitudinal cohort tracking.</li>
+                <li>Indexes on <code>readmitted_30d_flag</code>, <code>age</code>, and <code>diag_1_category</code> for sub-second dashboard filtering.</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="alert-box" style="margin-top: 3mm;">
+            <strong>Performance Benchmark:</strong> Data mart slicing queries execute in &lt; 4ms in SQLite and &lt; 2ms in PostgreSQL, enabling interactive dashboard filtering without caching bottlenecks.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Module: src/db.py & sql/schema.sql</span>
+      <span>Slide 6 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h1>Exploratory Healthcare Insights & Clinical BI Dashboard</h1>
+      <span class="tag">Page 07 / 12 • Clinical Intelligence</span>
+    </div>
+    <div class="slide-content">
+      <div class="grid-3">
+        <div class="card warning">
+          <div class="kpi-title">Peak Age Group Vulnerability</div>
+          <div class="kpi-val">12.8%</div>
+          <div class="kpi-sub">Ages 80–90 (vs &lt;8.2% under 30)</div>
+        </div>
+        <div class="card warning">
+          <div class="kpi-title">Frequent Inpatient Multiplier</div>
+          <div class="kpi-val">2.53x</div>
+          <div class="kpi-sub">24.8% risk if &ge; 2 prior visits</div>
+        </div>
+        <div class="card highlight">
+          <div class="kpi-title">Discharge Facility Risk</div>
+          <div class="kpi-val">15.1%</div>
+          <div class="kpi-sub">SNF / Care Facility (vs 10.2% Home)</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>5 Core Operational Discoveries</h2>
+          <ol>
+            <li><strong>Age Escalation:</strong> Readmission rates climb monotonically from 7.5% in pediatric cohorts to 12.8% in patients aged 80–90.</li>
+            <li><strong>Primary Diagnostic Drivers:</strong> Circulatory (12.4%) and Respiratory (12.2%) illnesses generate the highest readmission volume.</li>
+            <li><strong>Length of Stay & Polypharmacy:</strong> Patients hospitalized &ge; 7 days experience double the readmission rate of 1-day stays (14.2% vs 7.4%), correlating directly with drug count (mean 24.1 meds).</li>
+            <li><strong>Discharge Bottlenecks:</strong> Transfers to Skilled Nursing Facilities (SNF) have a 15.1% readmission rate.</li>
+            <li><strong>Prior Inpatient Utilization:</strong> The single strongest univariate predictor: &ge; 2 prior visits yields 24.8% readmission probability.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h2>Streamlit BI Capabilities (streamlit_app/app.py)</h2>
+          <div class="code-box">
+┌────────────────────────────────────────────────────────┐
+│ STREAMLIT CLINICAL DECISION SUPPORT DASHBOARD          │
+├────────────────────────────────────────────────────────┤
+│ 1. Demographics & Age View                             │
+│    • 10-year age band comparative readmission bars     │
+│ 2. Clinical Diagnosis View                             │
+│    • ICD-9 primary group distribution & risk cross-tab │
+│ 3. LOS & Polypharmacy View                             │
+│    • Scatter distribution: Stay duration vs drug count │
+│ 4. Admission / Discharge Flow View                     │
+│    • Facility transfer bottleneck risk analysis        │
+│ 5. Bedside Risk Scoring & Case Manager Grid            │
+│    • Real-time patient risk calculator                 │
+│    • Instant CSV cohort export for care coordination   │
+└────────────────────────────────────────────────────────┘</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Module: streamlit_app/app.py • Port 8501</span>
+      <span>Slide 7 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h1>MLOps Model Benchmark & MLflow Experiment Tracking</h1>
+      <span class="tag">Page 08 / 12 • Machine Learning Benchmarking</span>
+    </div>
+    <div class="slide-content">
+      <div class="grid-3">
+        <div class="card">
+          <div class="kpi-title">Training Set (70%)</div>
+          <div class="kpi-val">69,538</div>
+          <div class="kpi-sub">Stratified split with class balancing</div>
+        </div>
+        <div class="card">
+          <div class="kpi-title">Validation Set (15%)</div>
+          <div class="kpi-val">14,901</div>
+          <div class="kpi-sub">Hyperparameter selection & tuning</div>
+        </div>
+        <div class="card highlight">
+          <div class="kpi-title">Holdout Test Set (15%)</div>
+          <div class="kpi-val">14,901</div>
+          <div class="kpi-sub">Strict out-of-sample benchmark</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Rigorous Test Set Model Benchmark Comparison</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Model Candidate</th>
+              <th>Test ROC-AUC</th>
+              <th>Test Recall (Sensitivity)</th>
+              <th>Test Precision</th>
+              <th>Test F1-Score</th>
+              <th>PR-AUC</th>
+              <th>Brier Score</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td><strong>XGBoost (HistGradientBoosting)</strong></td>
+              <td><strong>0.6784</strong></td>
+              <td><strong>60.46%</strong> (1,026 / 1,697)</td>
+              <td>0.1810</td>
+              <td>0.2786</td>
+              <td><strong>0.2385</strong></td>
+              <td>0.2226</td>
+              <td><span class="badge-champion">CHAMPION</span></td>
+            </tr>
+            <tr>
+              <td><strong>Random Forest Classifier</strong></td>
+              <td>0.6778</td>
+              <td>47.44% (805 / 1,697)</td>
+              <td><strong>0.2089</strong></td>
+              <td><strong>0.2901</strong></td>
+              <td>0.2344</td>
+              <td><strong>0.2008</strong></td>
+              <td>Candidate 2</td>
+            </tr>
+            <tr>
+              <td><strong>Logistic Regression (Balanced)</strong></td>
+              <td>0.6742</td>
+              <td>55.39% (940 / 1,697)</td>
+              <td>0.1887</td>
+              <td>0.2815</td>
+              <td>0.2301</td>
+              <td>0.2264</td>
+              <td>Candidate 1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>MLflow Experiment Tracking (Port 5000)</h2>
+          <p>Systematically registers hyperparameters, threshold curves, calibration curves, confusion matrices, and serialized model binaries.</p>
+        </div>
+        <div class="alert-box success">
+          <strong>Key Insight:</strong> XGBoost captures <strong>221 additional high-risk patients</strong> compared to Random Forest (+13.02% Recall), perfectly aligning with hospital clinical priorities.
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Module: src/model_pipeline.py & MLflow Tracking Server</span>
+      <span>Slide 8 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h1>Champion Model Selection & Clinical Risk Drivers</h1>
+      <span class="tag">Page 09 / 12 • Model Interpretability</span>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Why XGBoost Was Selected as Champion</h2>
+          <ol>
+            <li>
+              <strong>Recall Dominance (Clinical Mandate):</strong>
+              <p>In readmission prevention, a <strong>False Negative</strong> is catastrophic (a vulnerable patient returns to the ICU). A <strong>False Positive</strong> costs only a 10-minute nursing phone call. XGBoost achieved a peak <strong>60.46% Recall</strong>.</p>
+            </li>
+            <li style="margin-top: 1.5mm;">
+              <strong>Superior Discrimination:</strong>
+              <p>Highest ROC-AUC (0.6784) and PR-AUC (0.2385) across all candidates on untouched holdout data.</p>
+            </li>
+            <li style="margin-top: 1.5mm;">
+              <strong>Robust Numerical Split Handling:</strong>
+              <p>Histogram-based boosting inherently accommodates non-linear interaction effects between prior stays, length of stay, and medication alterations.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="card">
+          <h2>Top 8 Clinical Feature Importances</h2>
+          <div class="code-box">
+<span class="acc">prior_inpatient</span>           ████████████████████ 26.4%
+<span class="acc">total_prior_admissions</span>    ██████████████ 18.1%
+<span class="acc">length_of_stay</span>            ███████████ 14.2%
+<span class="acc">num_medications</span>           █████████ 11.8%
+<span class="acc">num_lab_procedures</span>        ███████ 9.5%
+diagnosis_count           █████ 7.2%
+medication_change_flag    ████ 4.9%
+a1c_abnormal_high         ███ 3.8%</div>
+          <div class="alert-box" style="margin-top: 2.5mm;">
+            <strong>Clinical Translation:</strong> Acute utilization history and polypharmacy represent over <strong>70% of predictive power</strong>, confirming that hospital readmissions stem from chronic systemic frailty.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Artifact: models/champion_metadata.json & models/champion_model.pkl</span>
+      <span>Slide 9 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h1>Real-Time Model Serving (FastAPI REST API)</h1>
+      <span class="tag">Page 10 / 12 • Real-Time Inference</span>
+    </div>
+    <div class="slide-content">
+      <div class="grid-4">
+        <div class="card success">
+          <div class="kpi-title">Inference Latency</div>
+          <div class="kpi-val">12.4 ms</div>
+          <div class="kpi-sub">P99 &lt; 25 ms</div>
+        </div>
+        <div class="card highlight">
+          <div class="kpi-title">API Framework</div>
+          <div class="kpi-val">FastAPI</div>
+          <div class="kpi-sub">Pydantic v2 Validation</div>
+        </div>
+        <div class="card">
+          <div class="kpi-title">Interactive Docs</div>
+          <div class="kpi-val">Swagger UI</div>
+          <div class="kpi-sub">Auto-generated schemas</div>
+        </div>
+        <div class="card">
+          <div class="kpi-title">Telemetry Metrics</div>
+          <div class="kpi-val">GET /metrics</div>
+          <div class="kpi-sub">Live request counters</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>API Endpoints Structure (src/api.py)</h2>
+          <table>
+            <thead>
+              <tr><th>Method & Route</th><th>Functionality</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>GET /health</code></td><td>Service uptime, model loaded flag, version tag</td></tr>
+              <tr><td><code>GET /model_info</code></td><td>Active champion hyperparameters & test metrics</td></tr>
+              <tr><td><code>POST /predict</code></td><td>Real-time single-patient bedside risk calculation</td></tr>
+              <tr><td><code>POST /batch_predict</code></td><td>High-throughput batch scoring for ward rosters</td></tr>
+              <tr><td><code>GET /metrics</code></td><td>Call volume, latency stats, and risk tier counters</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>Prediction Response Payload (&lt; 15ms)</h2>
+          <div class="code-box">
+{
+  <span class="acc">"readmission_risk_score": 0.4812</span>,
+  "readmission_risk_percentage": "48.1%",
+  "predicted_30d_readmission": 1,
+  <span class="warn">"risk_tier": "HIGH RISK"</span>,
+  "clinical_recommendation": "Initiate High-Risk Transition: 48h nurse call & pharmacist review.",
+  "top_contributing_risk_factors": [
+    "Frequent inpatient visits in prior year (2 visits)",
+    "High polypharmacy load (22 medications)",
+    "Recent acute modification to diabetic medications",
+    "High-risk primary diagnosis: Circulatory"
+  ],
+  "model_version": "v1.0-production",
+  <span class="succ">"inference_latency_ms": 12.4</span>
+}</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Microservice: src/api.py • Container Port 8000</span>
+      <span>Slide 10 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 11 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h1>Continuous Drift Monitoring & Automated Retraining Engine</h1>
+      <span class="tag">Page 11 / 12 • Drift Governance</span>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Dual Statistical Drift Surveillance (src/monitoring.py)</h2>
+          <ul>
+            <li><strong>Continuous Numerical Features:</strong> Two-sample <strong>Kolmogorov-Smirnov (KS) Test</strong> comparing baseline training (69,538) to production inference stream (29,802).</li>
+            <li><strong>Categorical Features:</strong> <strong>Population Stability Index (PSI)</strong>:
+              <ul>
+                <li>$\text{PSI} &lt; 0.10$: Population Stable (No Action)</li>
+                <li>$0.10 \le \text{PSI} &lt; 0.25$: Moderate Shift (Warning Logged)</li>
+                <li>$\text{PSI} \ge 0.25$: <strong>Critical Shift (Auto-Retraining Triggered)</strong></li>
+              </ul>
+            </li>
+          </ul>
+          <h2 style="margin-top: 3mm;">Automated Retraining Decision Engine</h2>
+          <div class="alert-box warning">
+            <strong>Retraining Trigger Fired:</strong> Categorical feature <code>admission_type_desc</code> exhibited a critical PSI of <strong>0.2615 (&ge; 0.25)</strong> alongside KS drift in 5 numerical features. System wrote retraining signal to <code>data/logs/retraining_trigger.json</code> and requested DAG re-execution.
+          </div>
+        </div>
+        <div class="card">
+          <h2>Production Drift Monitoring Audit Log</h2>
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>Test Applied</th><th>Metric Value</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><code>admission_type_desc</code></td><td>PSI</td><td><strong>0.2615</strong></td><td><strong style="color: #dc2626;">CRITICAL DRIFT</strong></td>
+              </tr>
+              <tr><td><code>length_of_stay</code></td><td>KS Test</td><td>p = 2.07e-35</td><td>DRIFT DETECTED</td></tr>
+              <tr><td><code>num_medications</code></td><td>KS Test</td><td>p = 4.26e-93</td><td>DRIFT DETECTED</td></tr>
+              <tr><td><code>diagnosis_count</code></td><td>KS Test</td><td>p = 0.0000</td><td>DRIFT DETECTED</td></tr>
+              <tr><td><code>age</code></td><td>PSI</td><td>0.0211</td><td>STABLE</td></tr>
+              <tr><td><code>diag_1_category</code></td><td>PSI</td><td>0.0090</td><td>STABLE</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Module: src/monitoring.py • Log: data/logs/drift_monitoring_report.json</span>
+      <span>Slide 11 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 12 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h1>Production Orchestration, Dockerization & Verification</h1>
+      <span class="tag">Page 12 / 12 • Operations & Conclusion</span>
+    </div>
+    <div class="slide-content">
+      <div class="grid-3">
+        <div class="card success">
+          <div class="kpi-title">Airflow Pipeline Run</div>
+          <div class="kpi-val">14.06 s</div>
+          <div class="kpi-sub">8 Pipeline Tasks + MLOps</div>
+        </div>
+        <div class="card success">
+          <div class="kpi-title">Test Suite Pass Rate</div>
+          <div class="kpi-val">100%</div>
+          <div class="kpi-sub">Airflow, API, and ETL suites</div>
+        </div>
+        <div class="card highlight">
+          <div class="kpi-title">Docker Microservices</div>
+          <div class="kpi-val">4 Services</div>
+          <div class="kpi-sub">Single-command spinup</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Apache Airflow DAG (dags/hospital_readmission_dag.py)</h2>
+          <div class="code-box">
+check_availability ──► ingest_and_record_metadata ──► load_staging
+                                                            │
+                                                            ▼
+load_curated_db ◄── clean_and_transform ◄── validate_data_quality
+      │
+      ▼
+generate_analytics_tables ──► record_execution_status (SUCCESS)
+                                           │
+                     ┌─────────────────────┴─────────────────────┐
+                     ▼                                           ▼
+          train_evaluate_mlops_models                 monitor_drift_and_retrain</div>
+        </div>
+        <div class="card">
+          <h2>Multi-Service Docker Compose Ecosystem</h2>
+          <ul>
+            <li><code>postgres</code> (Port 5432): Relational warehouse and data mart.</li>
+            <li><code>mlflow</code> (Port 5000): Centralized experiment tracking server.</li>
+            <li><code>fastapi-api</code> (Port 8000): High-speed REST inference microservice.</li>
+            <li><code>streamlit-dashboard</code> (Port 8501): Interactive BI web app.</li>
+          </ul>
+          <h2 style="margin-top: 2.5mm;">Verification Evidence (tests/)</h2>
+          <p>Unit tests validate HIPAA hashing, deceased patient exclusion, API response schemas, and Airflow task execution with 100% pass rate.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Delivery: Production-Grade Healthcare Data Engineering & MLOps Platform</span>
+      <span>Slide 12 of 12</span>
+    </div>
+  </section>
+
+</body>
+</html>
+

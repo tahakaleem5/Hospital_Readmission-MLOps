@@ -1,13 +1,13 @@
 {
-    "validation_timestamp": "2026-10-15T08:16:13.526386",
-    "initial_record_count": 3,
-    "valid_record_count": 1,
-    "total_rejected_count": 2,
-    "pass_rate_percentage": 33.33,
+    "validation_timestamp": "2026-12-01T02:06:16.444934",
+    "initial_record_count": 101766,
+    "valid_record_count": 99340,
+    "total_rejected_count": 2426,
+    "pass_rate_percentage": 97.62,
     "rejection_breakdown": {
         "missing_identifier": 0,
-        "deceased_or_hospice": 2,
-        "invalid_gender": 0,
+        "deceased_or_hospice": 2423,
+        "invalid_gender": 3,
         "invalid_los": 0,
         "duplicate_encounters": 0
     },
